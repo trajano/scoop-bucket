@@ -30,6 +30,22 @@
           "renameTo": "aliae.exe"
         }
       ]
+    },
+    {
+      "id": "scratchpad",
+      "sourceRepo": "trajano/scratchpad",
+      "manifest": "bucket/scratchpad.json",
+      "description": "Small native Windows text editor with per-note front matter",
+      "homepage": "https://github.com/trajano/scratchpad",
+      "license": "EPL-2.0",
+      "bin": ["scratchpad.exe"],
+      "architectures": [
+        {
+          "name": "64bit",
+          "asset": "scratchpad-windows-amd64.zip",
+          "urlTemplate": "https://github.com/trajano/scratchpad/releases/download/v{version}/scratchpad-windows-amd64.zip"
+        }
+      ]
     }
   ]
 }

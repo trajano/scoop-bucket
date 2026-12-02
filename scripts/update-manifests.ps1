@@ -79,7 +79,7 @@ foreach ($project in $projects) {
     license      = $project.license
     architecture = $architecture
     bin          = @($project.bin)
-    checkver     = [ordered]@{ github = $project.sourceRepo }
+    checkver     = [ordered]@{ github = "https://github.com/$($project.sourceRepo)" }
     autoupdate   = [ordered]@{ architecture = $autoArchitecture }
   }
 
