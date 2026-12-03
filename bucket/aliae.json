@@ -21,7 +21,7 @@
     "aliae.exe"
   ],
   "checkver": {
-    "github": "trajano/aliae"
+    "github": "https://github.com/trajano/aliae"
   },
   "autoupdate": {
     "architecture": {
