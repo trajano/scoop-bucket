@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "description": "Small native Windows text editor with per-note front matter",
+  "homepage": "https://github.com/trajano/scratchpad",
+  "license": "EPL-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/trajano/scratchpad/releases/download/v0.2.0/scratchpad-windows-amd64.zip",
+      "hash": "4216f1151f14c122c39442c063dbf6031735e609a42d9bb57cce7972f745c506"
+    }
+  },
+  "bin": [
+    "scratchpad.exe"
+  ],
+  "checkver": {
+    "github": "https://github.com/trajano/scratchpad"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/trajano/scratchpad/releases/download/v$version/scratchpad-windows-amd64.zip"
+      }
+    }
+  }
+}
