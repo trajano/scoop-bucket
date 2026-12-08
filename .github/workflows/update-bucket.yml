@@ -46,19 +46,20 @@ jobs:
           "INPUT_PROJECT=$($project.id)" >> $env:GITHUB_ENV
           "SOURCE_REPO=$($project.sourceRepo)" >> $env:GITHUB_ENV
 
-      - name: Get latest release
-        if: ${{ github.event.inputs.version == '' || github.event.inputs.version == null }}
-        id: latest_release
-        uses: pozetroninc/github-action-get-latest-release@master
-        with:
-          repository: ${{ env.SOURCE_REPO }}
-          excludes: prerelease, draft
-
       - name: Update manifests
         shell: pwsh
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ env.SOURCE_REPO != 'trajano/scratchpad' && github.token || secrets.SCRATCHPAD_RELEASE_READ_TOKEN }}
           INPUT_PROJECT: ${{ env.INPUT_PROJECT }}
-          INPUT_VERSION: ${{ github.event.inputs.version || github.event.client_payload.version || steps.latest_release.outputs.release }}
+          INPUT_VERSION: ${{ github.event.inputs.version || github.event.client_payload.version || '' }}
         run: |
+          if ($env:SOURCE_REPO -eq 'trajano/scratchpad' -and -not $env:GH_TOKEN) {
+            throw 'Configure SCRATCHPAD_RELEASE_READ_TOKEN to read Scratchpad releases.'
+          }
+          if ([string]::IsNullOrWhiteSpace($env:INPUT_VERSION)) {
+            $env:INPUT_VERSION = gh api "repos/$env:SOURCE_REPO/releases/latest" --jq '.tag_name'
+            if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($env:INPUT_VERSION)) {
+              throw "Could not resolve the latest release for $env:SOURCE_REPO."
+            }
+          }
           ./scripts/update-manifests.ps1
