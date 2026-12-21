@@ -1,20 +1,20 @@
 {
-  "version": "3.5.0",
+  "version": "3.5.1",
   "description": "Cross platform shell management.",
   "homepage": "https://trajano.github.io/aliae/",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/trajano/aliae/releases/download/v3.5.0/aliae-windows-amd64.exe#/aliae.exe",
-      "hash": "c4932d386d3cace0d45d4664636f95331d732c9b45636fc9e91b24838dfc5e54"
+      "url": "https://github.com/trajano/aliae/releases/download/v3.5.1/aliae-windows-amd64.exe#/aliae.exe",
+      "hash": "3d464396299c46c216d3d60a7bc91b8342513c17294ee69381f71dcedbeb983d"
     },
     "32bit": {
-      "url": "https://github.com/trajano/aliae/releases/download/v3.5.0/aliae-windows-386.exe#/aliae.exe",
-      "hash": "d500a16bd32d918c611314cd99883cff2257f629def68580e6724094783357fa"
+      "url": "https://github.com/trajano/aliae/releases/download/v3.5.1/aliae-windows-386.exe#/aliae.exe",
+      "hash": "e354615564ff85f4daa347513120cf41cf37309f3b7b927c509b6eab86aa3557"
     },
     "arm64": {
-      "url": "https://github.com/trajano/aliae/releases/download/v3.5.0/aliae-windows-arm64.exe#/aliae.exe",
-      "hash": "791b3bc7eafc77b27f6c9747044ba0a02618e3861f1b3297e5f83b42b504a217"
+      "url": "https://github.com/trajano/aliae/releases/download/v3.5.1/aliae-windows-arm64.exe#/aliae.exe",
+      "hash": "7b05db729110f37d3f10fbe9c22d3ec7a4ce7f52d6735c37b925603a04860ae8"
     }
   },
   "bin": [
